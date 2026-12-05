@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameGenius - Roblox AI</title>
+<style>
+body{background:#0f0f1a;color:white;font-family:Arial;text-align:center;padding:15px;margin:0}
+h1{font-size:32px;margin:10px}
+.top{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.top button{background:#2a2a3d;color:white;padding:10px 14px;border:1px solid #444;border-radius:20px;font-weight:bold}
+input{width:92%;padding:16px;border-radius:12px;border:none;font-size:16px;margin-top:10px}
+.mainbtn{width:95%;padding:16px;background:#facc15;color:black;font-weight:bold;border:none;border-radius:12px;margin-top:10px;font-size:18px}
+#answer{background:#1e1e2e;padding:16px;border-radius:14px;margin-top:15px;text-align:left;white-space:pre-wrap;line-height:1.6;border:1px solid #333;min-height:120px}
+.card{background:#22223a;padding:12px;border-radius:12px;margin-top:10px;text-align:left}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<h1>🧠 GameGenius</h1>
+<p>Your Roblox AI - Ideas + Trending + Search!</p>
+
+<div class="top">
+<button onclick="quick('trending')">🔥 Trending</button>
+<button onclick="quick('game idea')">💡 Game Idea</button>
+<button onclick="quick('grow garden')">🌱 Grow a Garden</button>
+<button onclick="quick('blox fruits')">⚔️ Blox Fruits</button>
+<button onclick="quick('brookhaven')">🏠 Brookhaven</button>
+</div>
+
+<input id="q" placeholder="Ask: Give me a viral game idea? How to grow fast?">
+<br>
+<button class="mainbtn" onclick="ask()">Ask GameGenius 🚀</button>
+
+<div id="answer">Hi! I'm GameGenius 🎮
+
+Tap a button above or ask me anything!
+
+I know:
+- 100+ Roblox game ideas
+- Trending games 2026
+- How to make games go viral
+- Tips for Blox Fruits, Grow a Garden, Brookhaven, Pet Sim, Doors, etc.
+</div>
+
+<div class="card"><b>🔥 TODAY'S TRENDING ON ROBLOX:</b><br>1. Grow a Garden 🌱<br>2. Blox Fruits ⚔️<br>3. Brookhaven RP 🏠<br>4. Doors 🚪<br>5. Blade Ball ⚾<br>6. Pet Simulator 99 🐾<br>7. Murderers vs Sheriffs 🔫<br>8. Toilet Tower Defense 🚽</div>
+<small>Made by You • GameGenius v2</small>
+
+<script>
+const ideas=[
+"🏗️ Build a City Tycoon - Players build Dubai in Roblox, buy Burj Khalifa, earn coins!",
+"🌱 Grow a Garden BUT with Mutant Plants - Plants fight zombies at night!",
+"🏫 School Simulator - Be student, prank teacher, escape school, secret ending!",
+"🚀 Space Pet Simulator - Hatch alien pets, fly to Mars, Moon, Jupiter!",
+"🍕 Pizza Delivery Chaos - Deliver pizza while avoiding robbers and traffic!",
+"🦖 Dino Survival - Survive with dinosaurs, tame them, build base!",
+"⚽ Football Tycoon in Dubai - Build your team, win World Cup!",
+"👻 Haunted Hotel - Work in hotel, ghosts appear, find secrets!",
+"🚗 Car Dealer Simulator - Buy cheap cars, fix them, sell for profit!",
+"🧟 Zombie School - Zombies attack school, you must survive with friends!",
+"🏝️ Desert Island - Stranded, build house, find treasure, escape!",
+"🎮 YouTuber Simulator - Grow channel, get subscribers, become famous!",
+"🍔 Burger Empire - Open restaurant, hire friends, become #1!",
+"🔫 Police vs Robbers in Dubai - Chase, jail, escape, huge map!",
+"🐉 Dragon Training - Hatch dragon, train it, battle other dragons!"
+];
+const knowledge={
+"trending":"🔥 TRENDING ROBLOX 2026:\n\n1. Grow a Garden - #1 farming game, millions playing\n2. Blox Fruits - Fighting + grinding, best for boys\n3. Brookhaven RP - Roleplay, house, car, family\n4. Doors - Horror, super scary\n5. Blade Ball - Reflex game, very viral on TikTok\n\nTIP: Make games like Grow a Garden but with a twist - e.g. Grow a Garden + Zombies = VIRAL!",
+"grow":"🌱 GROW A GARDEN TIPS:\n\n- Plant carrots first, cheap + fast\n- Save coins for better seeds\n- Play daily for rewards\n- Join friends = more coins\n- Don't sell all, keep rare plants\n\nGAME IDEA: Make 'Grow a Garden in Space' - plants grow on Moon!",
+"blox":"⚔️ BLOX FRUITS TIPS:\n\n- Start with Sword, grind quests\n- Save Beli for good fruit\n- Best fruits: Dragon, Dough, Leopard\n- Join raids with friends\n- Farm bosses for drops\n\nTIP: Level up fast = Do quests, don't just kill random NPCs!",
+"brookhaven":"🏠 BROOKHAVEN TIPS:\n\n- Best RP: Police, Family, School RP\n- Get house + car for more RP\n- Use emotes for funny videos\n- Make TikTok RP videos = views!\n\nVIRAL IDEA: Brookhaven BUT Horror - House is haunted at night!"
+};
+function getIdea(){ return ideas[Math.floor(Math.random()*ideas.length)]; }
+async function ask(){
+let query=document.getElementById("q").value.toLowerCase().trim();
+let box=document.getElementById("answer");
+if(!query){box.innerText="Type something first! Try: 'Give me game idea'";return;}
+box.innerText="🔍 GameGenius is thinking...";
+if(query.includes("idea")||query.includes("viral")||query.includes("make game")){
+box.innerText="💡 GAMEGENIUS IDEA FOR YOU:\n\n"+getIdea()+"\n\nWant another? Tap Ask again!\n\n+ 2 MORE IDEAS:\n- "+getIdea()+"\n- "+getIdea();return;
+}
+if(query.includes("trend")){box.innerText=knowledge.trending;return;}
+if(query.includes("grow")||query.includes("garden")){box.innerText=knowledge.grow;return;}
+if(query.includes("blox")){box.innerText=knowledge.blox;return;}
+if(query.includes("brookhaven")||query.includes("brook")){box.innerText=knowledge.brookhaven;return;}
+if(query.includes("how to")&&query.includes("viral")){
+box.innerText="🚀 HOW TO MAKE YOUR GAME VIRAL:\n\n1. Make game simple in 10 seconds\n2. Add DAILY REWARDS\n3. Add PETS - everyone loves pets!\n4. Make thumbnail colorful\n5. Post TikTok + Shorts daily\n6. Add UPDATE every week\n\nSECRET: Games with 'Simulator' + 'Pets' go viral fastest!";return;
+}
+// Internet search backup
+try{
+let r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(query));
+let d=await r.json();
+if(d.extract){box.innerText="🌐 GameGenius searched internet:\n\n"+d.extract+"\n\n💡 MY IDEA: "+getIdea();return;}
+}catch(e){}
+box.innerText="🤔 I have an idea for you:\n\n"+getIdea()+"\n\nTry asking: trending, game idea, blox fruits, grow garden";
+}
+function quick(t){document.getElementById("q").value=t;ask();}
+</script>
+</body>
+  </html>
